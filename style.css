@@ -1,0 +1,190 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:linear-gradient(to bottom right,#0f051d,#1b0b2e,#000);
+  color:white;
+  overflow:hidden;
+  position:relative;
+}
+
+/* GLOW EFFECTS */
+
+body::before{
+  content:'';
+  position:absolute;
+  width:500px;
+  height:500px;
+  background:#ff4fc36b;
+  border-radius:50%;
+  top:-150px;
+  left:-150px;
+  filter:blur(120px);
+  z-index:-1;
+}
+
+body::after{
+  content:'';
+  position:absolute;
+  width:400px;
+  height:400px;
+  background:#7b61ff57;
+  border-radius:50%;
+  bottom:-100px;
+  right:-100px;
+  filter:blur(120px);
+  z-index:-1;
+}
+
+.page{
+  width:100%;
+  height:100vh;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+.page.active{
+  display:flex;
+  animation:fade 1s ease;
+}
+
+.content{
+  max-width:700px;
+  background:rgba(255,255,255,0.05);
+  padding:40px;
+  border-radius:30px;
+  backdrop-filter:blur(15px);
+  box-shadow:0 0 30px rgba(255,255,255,0.08);
+}
+
+h1{
+  font-size:60px;
+  margin-bottom:20px;
+  color:#ffd6f5;
+  text-shadow:0 0 20px #ff4fc3;
+}
+
+.wish,
+.letter,
+.video-text{
+  font-size:22px;
+  line-height:1.8;
+  margin-bottom:30px;
+}
+
+.random-box,
+.glass-card{
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.1);
+  padding:25px;
+  border-radius:25px;
+  margin-bottom:30px;
+  backdrop-filter:blur(12px);
+}
+
+.random-box h3,
+.glass-card h2{
+  margin-bottom:15px;
+  color:#ffb7ea;
+}
+
+.random-box ul{
+  list-style:none;
+}
+
+.random-box li{
+  margin:10px 0;
+  font-size:18px;
+}
+
+button{
+  padding:15px 35px;
+  border:none;
+  border-radius:50px;
+  background:linear-gradient(45deg,#ff4fc3,#a855f7);
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+  transition:0.4s;
+  box-shadow:0 0 20px rgba(255,79,195,0.5);
+}
+
+button:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 35px rgba(255,79,195,0.9);
+}
+
+/* VIDEO */
+
+video{
+  width:320px;
+  height:560px;
+  object-fit:cover;
+  border-radius:25px;
+  margin-top:25px;
+  border:3px solid rgba(255,255,255,0.15);
+
+  box-shadow:
+    0 0 20px rgba(255,79,195,0.5),
+    0 0 50px rgba(168,85,247,0.3);
+
+  transition:0.4s;
+}
+
+video:hover{
+  transform:scale(1.03);
+}
+
+.end-text{
+  margin-top:25px;
+  color:#ffd6f5;
+  text-shadow:0 0 15px #ff4fc3;
+}
+
+/* ANIMATION */
+
+@keyframes fade{
+
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  h1{
+    font-size:40px;
+  }
+
+  .wish,
+  .letter,
+  .video-text{
+    font-size:18px;
+  }
+
+  .content{
+    padding:25px;
+  }
+
+  video{
+    width:250px;
+    height:450px;
+  }
+
+}
